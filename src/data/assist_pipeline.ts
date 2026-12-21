@@ -465,3 +465,27 @@ export const listAssistDevices = (hass: HomeAssistant) =>
   hass.callWS<AssistDevice[]>({
     type: "assist_pipeline/device/list",
   });
+
+export type WakeWordArbitrationMode =
+  "first" | "loudest" | "loudest_over_noise";
+
+export interface WakeWordArbitrationSettings {
+  mode: WakeWordArbitrationMode;
+  window_ms: number;
+  satellite_offsets_db: Record<string, number>;
+  floor_modes: Record<string, WakeWordArbitrationMode>;
+}
+
+export const getWakeWordArbitration = (callWS: HomeAssistant["callWS"]) =>
+  callWS<WakeWordArbitrationSettings>({
+    type: "assist_pipeline/wake_word_arbitration/get",
+  });
+
+export const setWakeWordArbitration = (
+  callWS: HomeAssistant["callWS"],
+  settings: Partial<WakeWordArbitrationSettings>
+) =>
+  callWS<WakeWordArbitrationSettings>({
+    type: "assist_pipeline/wake_word_arbitration/set",
+    ...settings,
+  });

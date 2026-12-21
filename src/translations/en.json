@@ -5697,6 +5697,24 @@
                 "name": "{name} (Copy)"
               }
             },
+            "wake_word_arbitration": {
+              "title": "Wake word arbitration",
+              "description": "Choose which device answers when several of them hear the wake word.",
+              "default_mode": "Default",
+              "default_mode_description": "Used on every floor that has no setting of its own.",
+              "modes": {
+                "default": "Use default",
+                "first": "First to respond",
+                "loudest": "Loudest",
+                "loudest_over_noise": "Loudest over background noise"
+              },
+              "mixed_modes": "Devices with different settings can't be compared. Between them, the first to respond answers.",
+              "advanced": "Advanced settings",
+              "window": "Listening window",
+              "window_description": "How long to wait for other devices after the first one hears the wake word. A longer window delays every answer.",
+              "offsets": "Device adjustments",
+              "offsets_description": "Make a device count as louder or quieter, to even out different microphones."
+            },
             "current_device": {
               "title": "This device",
               "description": "Configure voice assistant settings specific to this device.",

@@ -9,6 +9,7 @@ import "../../../layouts/hass-tabs-subpage";
 import type { HomeAssistant, Route } from "../../../types";
 import "./assist-current-device-pref";
 import "./assist-pref";
+import "./assist-wake-word-pref";
 import "./cloud-alexa-pref";
 import "./cloud-discover";
 import "./cloud-google-pref";
@@ -50,6 +51,7 @@ export class HaConfigVoiceAssistantsAssistants extends LitElement {
                     .cloudStatus=${this.cloudStatus}
                     .exposedEntities=${this.exposedEntities}
                   ></assist-pref>
+                  <assist-wake-word-pref></assist-wake-word-pref>
                 `
               : nothing
           }
